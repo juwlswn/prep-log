@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="임신 준비 기록">
+<meta name="theme-color" content="#FFE4EE">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<title>임신 준비 기록</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFF8FA,#160b12);--ink:light-dark(#5B2C40,#f7e9ef);--mut:light-dark(#9E7A8B,#bfa6b2);--line:light-dark(#FCE1EA,#3a2431);--card:light-dark(#FFFFFF,#22131b);--soft:light-dark(#FFF0F5,#2b1822);--hero:light-dark(#FFE4EE,#2a1521);--berry:light-dark(#E97FA2,#c45a83);--coral:#EE6A92;--sun:#FFE27A;--mint:light-dark(#D8F4E9,#153a2d);--gold:#E8A900;--lav:light-dark(#EEE6FC,#2b2140)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:400;font-family:"Jua","Gowun Dodum",sans-serif}
+h2::before{content:"♡ ";color:var(--coral)}
+h2{font-size:22px;margin-bottom:12px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:16px;border:1px solid var(--line);background:var(--card);padding:0 16px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--card)}
+textarea{min-height:120px;resize:vertical}
+section{padding:22px 0}
+.scroll{overflow-x:auto}.mut{color:var(--mut)}.sm{font-size:14px}
+.card{background:var(--card);border-radius:24px;padding:16px;border:1.5px solid var(--line);box-shadow:0 6px 18px light-dark(rgba(238,106,146,.08),transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--soft);border:1px solid transparent;border-radius:999px;padding:2px 11px;font-size:14px}
+.chip.c{background:var(--coral);color:#fff;border-color:var(--coral)}
+.chip.y{background:var(--sun);color:#2a1320;border-color:var(--sun)}
+.chip.m{background:var(--mint);border-color:transparent}.chip.l{background:var(--lav)}
+.view[hidden]{display:none}
+</style></head><body>
+
+<style>
+.hero{background-color:var(--hero);background-image:radial-gradient(circle,light-dark(rgba(238,106,146,.16),rgba(255,180,205,.08)) 2px,transparent 2.6px);background-size:24px 24px;color:var(--ink);padding:calc(18px + env(safe-area-inset-top)) 0 22px;border-radius:0 0 36px 36px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top b{font-size:19px;font-weight:400;font-family:"Jua",sans-serif;color:var(--coral)}
+.top span{font-size:14px;color:var(--mut)}
+.ringw{position:relative;width:min(80vw,330px);margin:8px auto 4px}
+.ringw svg{display:block;width:100%;height:auto}
+.rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:0 22%}
+.rc .s{font-size:13px;color:var(--mut)}
+.rc .big{font-size:42px;font-family:"Jua",sans-serif;line-height:1.05;color:var(--ink)}
+.rc .ph{margin-top:6px;background:var(--coral);color:#fff;border-radius:999px;padding:2px 14px;font-family:"Jua",sans-serif;font-size:16px}
+.rc .ch{margin-top:6px;font-size:14px;opacity:.9}
+.dd{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
+.rc .chr{width:84px;height:84px;margin-bottom:2px;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.bub{position:relative;background:var(--card);color:var(--ink);border:1.5px solid var(--line);box-shadow:0 6px 16px light-dark(rgba(238,106,146,.12),transparent);border-radius:18px;padding:12px 16px;margin:10px auto 14px;max-width:440px;font-size:15px;line-height:1.5}
+.bub::before{content:"";position:absolute;top:-8px;left:50%;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom-color:var(--card)}
+.bub b{color:var(--coral);font-weight:400;font-family:"Jua",sans-serif;margin-right:6px}
+.bub small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.mini{display:flex;align-items:center;gap:10px}
+.mini svg{width:52px;height:52px;flex:none}
+.dd span{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px}
+.dd b{color:var(--coral);font-weight:400;font-family:"Jua",sans-serif}
+.rkey{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:13px;color:var(--mut);margin:12px 0 0}
+.rp{stroke:light-dark(#F7BCD0,#6b3550)}.rf{stroke:light-dark(#FDE3EC,#3a2230)}.rper{stroke:#EE6A92}.rsp{stroke:#D9A07F}.rov{stroke:#FFD23F}.rfw{stroke:#7FD8B8}.rfwf{stroke:light-dark(#C4EEDD,#2b5a49)}.rtd{fill:var(--card);stroke:#EE6A92}.rtx{fill:var(--mut)}
+.rkey i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+</style>
+<main class="view" id="v-home">
+<header class="hero"><div class="wrap">
+  <div class="top"><b>임신 준비 기록</b><span id="todayLbl"></span></div>
+  <div class="ringw"><svg id="ring" viewBox="0 0 320 320" role="img" aria-label="이번 주기 링"></svg>
+    <div class="rc"><span id="rChar"></span><span class="s" id="rS">불러오는 중…</span><span class="big" id="rBig">&nbsp;</span><span class="ph" id="rPh" hidden></span></div>
+  </div>
+  <div class="bub" id="bub" hidden><b id="bName"></b><span id="bMsg"></span><small id="bSub"></small></div>
+  <div class="dd" id="dd"></div>
+  <p class="rkey"><span><i style="background:var(--coral)"></i>생리</span><span><i style="background:#7FD8B8"></i>가임기</span><span><i style="background:#FFD23F"></i>배란 예상</span><span><i style="background:#D9A07F"></i>소량 출혈</span><span style="color:var(--coral)">♥ 관계</span></p>
+</div></header>
+
+<style>
+.tc h2::before{content:none}.tc h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tc h2 small{font-size:14px;font-weight:400;color:var(--mut)}
+.qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.qa button{height:auto;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--soft);border-color:transparent;border-radius:20px;font-size:15px}
+.qa button b{font-size:22px;line-height:1.2;color:var(--coral);font-family:"Jua",sans-serif;font-weight:400}
+.qa button.on{background:var(--coral);color:#fff;border-color:var(--coral)}.qa button.on b{color:#fff}
+.meds{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.meds>span{font-size:14px;color:var(--mut);margin-right:2px}
+.tg{min-height:40px;border-radius:999px;padding:0 14px;background:var(--soft);border-color:transparent;font-size:15px}
+.tg[aria-pressed=true]{background:var(--mint);color:light-dark(#1f6b52,#c9f2e2);border-color:#7FD8B8}.tg[aria-pressed=true]::before{content:"✓ "}
+.plan{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;padding:12px 14px;background:var(--card);border:1.5px solid var(--line);border-radius:20px}
+.row b{font-weight:400;font-family:"Jua",sans-serif;display:block}
+.row .d{font-family:"Jua",sans-serif;color:var(--coral)}
+.row.ap .d{color:#4a7bd6}
+.warn{margin:10px 0 0;font-size:14px;color:var(--mut)}
+.strip{display:flex;gap:6px;padding:4px 2px 10px}
+.col{flex:none;width:46px;height:auto;padding:6px 0 4px;display:flex;flex-direction:column;align-items:center;gap:1px;background:var(--card);border:2px solid var(--line);border-radius:16px}
+.bar{width:18px;height:76px;background:var(--line);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden}
+.bar i{display:block;width:100%;background:#FFC2D4;border-radius:6px}
+.pos .bar i{background:var(--gold)}
+.v{font-size:13px;font-weight:600;min-height:20px}
+.cd{font-size:15px;font-weight:600}.dt{font-size:13px;color:var(--mut)}
+.mk{min-height:20px;font-size:13px;color:var(--coral)}
+.col.pr{background:light-dark(#FFE0EA,#4a2131)}
+.col.sp{box-shadow:inset 0 -5px 0 #c48a68}
+.col.ov{border-color:var(--gold);border-style:dashed}
+.col.td{border-color:var(--coral);border-style:solid}
+.col.fu{opacity:.5}
+</style>
+<section><div class="wrap">
+  <div class="card tc">
+    <h2><span id="tTitle">오늘</span><small id="tSub"></small></h2>
+    <div class="chips" id="tChips"></div>
+    <div class="qa">
+      <button id="qLH"><b>LH</b>배테기 입력</button>
+      <button id="qSex"><b>♥</b>관계 기록</button>
+      <button id="qAll"><b>+</b>전체 기록</button>
+    </div>
+    <div class="meds" id="tMeds"></div>
+  </div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <h2>다가오는 일정</h2>
+  <div class="plan" id="plan"></div>
+  <p class="warn">배란일과 일정은 기록으로 계산한 추정이에요. 실제 배란은 초음파나 혈액검사로 확인해야 하고, 검사 일정은 담당의와 상의해 주세요.</p>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <h2>이번 주기 배테기</h2>
+  <div class="strip scroll" id="strip"></div>
+</div></section>
+</main>
+
+<style>
+.vh{padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:4px}
+.vh h1{font-size:32px}
+.calh{display:flex;align-items:center;gap:8px;margin:6px 0 12px}
+.calh h2{margin:0;flex:1}
+.calh button{padding:0 12px}
+.calbox{background:var(--card);border:1.5px solid var(--line);border-radius:28px;padding:14px 8px 10px;box-shadow:0 6px 18px light-dark(rgba(238,106,146,.08),transparent)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wk{text-align:center;font-size:13px;color:var(--mut);padding-bottom:4px}.wk.su{color:var(--coral)}.wk.sa{color:#4a7bd6}
+.day{min-height:60px;height:auto;padding:5px 2px 4px;border-radius:18px;border:2px solid transparent;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:15px}
+.day .n{min-width:28px;line-height:26px;border-radius:999px;font-weight:500}
+.day.per{background:var(--coral);color:#fff}
+.day.pp{border:2px dashed var(--coral);background:light-dark(#FFF5F8,#2a1419)}
+.day.fw{background:var(--mint)}
+.day.ov .n{background:var(--sun);color:#2a1320;font-weight:700}
+.day.sp{box-shadow:inset 0 -5px 0 #c48a68}
+.day.td .n{outline:2px solid var(--coral);outline-offset:1px}
+.day.sel{border-color:var(--berry);border-style:solid}
+:root[data-theme=dark] .day.sel{border-color:#ffc2cc}
+.ic{display:flex;gap:3px;align-items:center;min-height:14px;font-size:13px;line-height:1}
+.ic .hx{color:var(--coral)}.per .ic .hx{color:#fff}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.d-lh{background:var(--mut)}.d-lhp{background:var(--gold)}.d-us{background:#4a7bd6}.d-pg{background:#8a4fd0}.d-ap{background:#2b9a6f}.d-md{background:#f39bb0}
+.per .dot{box-shadow:0 0 0 1.5px #fff}
+.ckey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mut);margin:12px 0 0}
+.ckey span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:16px;height:16px;border-radius:5px;display:inline-block}
+.dinfo{margin-top:14px}
+.dinfo h3{font-size:19px;margin-bottom:4px}
+.dinfo .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.dinfo .note{margin:8px 0 0;font-size:15px;white-space:pre-wrap}
+.dinfo button{margin-top:12px;width:100%;background:var(--coral);color:#fff;border:0;font-family:"Jua",sans-serif;font-size:17px;border-radius:999px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+.nav button{padding:0 12px;flex:none}
+.nav span{font-weight:500;text-align:center;font-size:15px}
+.list{display:grid;gap:8px}
+.ent{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:12px;text-align:start;padding:12px 14px;width:100%;height:auto;border-radius:20px;border-width:1.5px}
+.ent .d b{display:block;font-weight:400;font-family:"Jua",sans-serif}
+.ent .note{font-size:14px;color:var(--mut);margin:4px 0 0}
+</style>
+<main class="view" id="v-cal" hidden>
+<div class="wrap vh"><h1>캘린더</h1></div>
+<section style="padding-top:4px"><div class="wrap">
+  <div class="calh"><h2 id="calT"></h2><button id="calPrev" aria-label="이전 달">‹</button><button id="calToday">오늘</button><button id="calNext" aria-label="다음 달">›</button></div>
+  <div class="calbox"><div class="cal" id="cal"></div></div>
+  <p class="ckey">
+    <span><i class="sw" style="background:var(--coral)"></i>생리</span>
+    <span><i class="sw" style="border:2px dashed var(--coral)"></i>생리 예정</span>
+    <span><i class="sw" style="background:var(--mint)"></i>가임기</span>
+    <span><i class="sw" style="background:var(--sun);border-radius:50%"></i>배란 예상</span>
+    <span><i class="sw" style="box-shadow:inset 0 -5px 0 #c48a68;border:1px solid var(--line)"></i>소량 출혈</span>
+    <span><b style="color:var(--coral)">♥</b>관계</span>
+    <span><i class="dot d-lhp"></i>배테기 양성</span>
+    <span><i class="dot d-lh"></i>배테기 음성</span>
+    <span><i class="dot d-us"></i>초음파</span>
+    <span><i class="dot d-pg"></i>임신테스트</span>
+    <span><i class="dot d-ap"></i>병원 일정</span>
+  </p>
+  <div class="card dinfo" id="dinfo"></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <h2>주기별 기록</h2>
+  <div class="nav"><button id="prev" aria-label="이전 주기">‹ 이전</button><span id="cyLabel"></span><button id="next" aria-label="다음 주기">다음 ›</button></div>
+  <div class="list" id="list"></div>
+</div></section>
+</main>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tile{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:14px}
+.tile span{display:block;font-size:14px;color:var(--mut)}
+.tile b{display:block;font-size:32px;font-weight:400;font-family:"Jua",sans-serif;line-height:1.15}
+.tile b small{font-size:16px;font-weight:500;margin-left:2px}
+.tile.h{background:var(--coral);border-color:var(--coral);color:#fff}.tile.h span{color:#FFE4EE}
+.chart{display:block;width:100%;color:var(--mut)}
+.gl{stroke:var(--line)}.tx{fill:var(--mut);font-size:13px}.th{stroke:var(--gold);stroke-dasharray:5 4}
+.lk{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mut);margin:0 0 6px}
+.lk i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:4px;margin-right:6px}
+.hist{display:grid;gap:7px}
+.hr{display:grid;grid-template-columns:5em minmax(0,1fr) 3.6em;align-items:center;gap:10px;font-size:15px}
+.hr span{height:16px;border-radius:8px;background:var(--berry)}
+.hr.cur span{background:var(--coral)}
+.hr.p span{background:#FFB3C8}
+.hr em{font-style:normal;font-weight:600;text-align:end}
+.empty{font-size:15px;color:var(--mut);margin:0}
+</style>
+<main class="view" id="v-stats" hidden>
+<div class="wrap vh"><h1>분석</h1></div>
+<section style="padding-top:8px"><div class="wrap"><div class="tiles" id="tiles"></div></div></section>
+<section style="padding-top:0"><div class="wrap">
+  <h2>배테기 수치 비교</h2>
+  <div class="card"><p class="lk" id="lhKey"></p><svg class="chart" id="lhc" role="img" aria-label="주기별 배테기 수치 그래프"></svg></div>
+  <p class="warn">가로축은 주기 일차예요. 점선은 양성 기준선이에요.</p>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <h2>기초체온</h2>
+  <div class="card"><p class="lk" id="bbKey"></p><svg class="chart" id="bbc" role="img" aria-label="기초체온 그래프"></svg><p class="empty" id="bbE" hidden>기록 창에서 기초체온을 입력하면 그래프가 그려져요. 배란 후에는 체온이 0.2~0.5℃ 정도 오르는 경우가 많아서 배란을 짐작하는 데 도움이 돼요.</p></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <h2>주기 길이</h2>
+  <div class="hist" id="hist"></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <h2>생리 기간</h2>
+  <div class="hist" id="phist"></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <h2>자주 기록한 증상</h2>
+  <div class="hist" id="shist"></div>
+</div></section>
+</main>
+
+<style>
+.set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.set label{font-size:14px;color:var(--mut)}
+.ml{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.ml button{min-height:38px;border-radius:999px;font-size:15px;padding:0 12px}
+.addrow{display:flex;gap:8px}.addrow button{flex:none}
+.alert{background:var(--soft);border:1.5px solid var(--line);border-radius:20px;padding:12px 14px;font-size:15px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pri{background:var(--coral);color:#fff;border:0;font-family:"Jua",sans-serif;font-size:17px;border-radius:999px;padding:0 22px}
+</style>
+<main class="view" id="v-info" hidden>
+<div class="wrap vh"><h1>정보</h1></div>
+<section style="padding-top:8px"><div class="wrap">
+  <h2>병원·약 메모</h2>
+  <textarea id="memo" placeholder="검사 결과, 의사 소견, 복용 약과 용량 등"></textarea>
+  <div class="btns"><button class="pri" id="saveMemo">메모 저장</button></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <h2>복용 약·영양제</h2>
+  <p class="mut sm" style="margin:-4px 0 10px">여기 넣은 항목은 홈과 기록 창에서 매일 체크할 수 있어요. 누르면 목록에서 빠져요.</p>
+  <div class="ml" id="medList"></div>
+  <div class="addrow"><input id="medIn" placeholder="예: 레트로졸, 엽산" aria-label="약 이름"><button id="medAdd">추가</button></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <h2>설정</h2>
+  <div class="set">
+    <label>배테기 양성 기준 (앱 수치)<input id="lhPos" type="number" step="0.1" inputmode="decimal"></label>
+    <label>황체기 길이 (일)<input id="lut" type="number" step="1" inputmode="numeric"></label>
+    <label>캐릭터 이름<input id="cName" maxlength="8"></label>
+  </div>
+  <p class="mut sm">황체기는 배란부터 다음 생리까지의 기간으로 보통 12~14일이에요. 프로게스테론 검사나 체온 기록으로 내 길이를 알게 되면 바꿔 주세요.</p>
+  <div class="btns"><button class="pri" id="saveSet">설정 저장</button></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <h2>백업</h2>
+  <p class="mut sm" style="margin:-4px 0 10px">기록 전체를 글로 복사해요. 새 대화에 붙여 넣으면 상담을 이어 갈 수 있어요.</p>
+  <div class="btns" style="margin-top:0">
+    <button id="copyAll">전체 기록 복사 (텍스트)</button>
+    <button id="exportJson">백업 파일 내보내기 (JSON)</button>
+    <button id="importBtn">기록 불러오기 (JSON)</button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+  </div>
+  <textarea id="out" hidden readonly style="margin-top:10px"></textarea>
+  <div id="importBox" hidden style="margin-top:10px">
+    <textarea id="importTxt" placeholder="여기에 백업 JSON 내용을 붙여 넣고 불러오기 버튼을 누르세요." style="min-height:90px"></textarea>
+    <div class="btns"><button class="pri" id="importApply">불러오기 적용</button><button id="importCancel">닫기</button></div>
+  </div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <div class="alert">출혈이 계속되거나 반복되면 산부인과에 문의하세요. 심한 복통, 출혈량이 많음, 어지럼증이 있으면 바로 진료를 받으세요.</div>
+</div></section>
+</main>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--card);border-radius:26px 26px 0 0;box-shadow:0 -6px 20px light-dark(rgba(238,106,146,.12),rgba(0,0,0,.4))}
+.tabs div{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;color:var(--mut);text-decoration:none;min-height:48px;justify-content:center;border-radius:12px}
+.tabs a[aria-current=page]{color:var(--coral);font-weight:600}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fab{justify-self:center;width:60px;height:60px;border-radius:50%;background:var(--coral);color:#fff;border:4px solid var(--card);font-size:32px;line-height:1;margin-top:-30px;box-shadow:0 6px 16px rgba(238,106,146,.4);padding:0;font-family:"Jua",sans-serif}
+</style>
+<nav class="tabs" aria-label="메뉴"><div>
+  <a href="#home" data-v="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</a>
+  <a href="#cal" data-v="cal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>캘린더</a>
+  <button class="fab" id="fab" aria-label="오늘 기록하기">+</button>
+  <a href="#stats" data-v="stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>분석</a>
+  <a href="#info" data-v="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>정보</a>
+</div></nav>
+
+<style>
+.back{position:fixed;inset:0;background:rgba(20,5,12,.5);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.back[hidden]{display:none}
+.sheet{background:var(--bg);border:1.5px solid var(--line);width:100%;max-width:600px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:8px 16px calc(24px + env(safe-area-inset-bottom))}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 12px}
+.sheet h3{font-size:24px;margin:0 0 14px;color:var(--coral)}
+.f{display:block;margin:0 0 16px;border:0;padding:0}
+.f>span,.f>legend{display:block;font-size:15px;font-weight:600;margin-bottom:8px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{flex:1 1 auto}
+.seg input,.mul input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span,.mul span{display:block;text-align:center;padding:9px 10px;border:1.5px solid var(--line);background:var(--card);border-radius:16px;font-size:15px}
+.seg input:checked+span{background:var(--coral);color:#fff;border-color:var(--coral)}
+.mul{display:flex;flex-wrap:wrap;gap:6px}
+.mul span{border-radius:999px;padding:7px 12px}
+.mul input:checked+span{background:var(--lav);color:light-dark(#5b3e93,#e4d8ff);border-color:#CDB8F0}
+.seg input:focus-visible+span,.mul input:focus-visible+span{outline:3px solid var(--coral);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.lhs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.lhs button{min-height:36px;border-radius:999px;font-size:14px;padding:0 12px}
+.chk{display:flex;align-items:center;gap:10px}
+.chk input{width:22px;height:22px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom));background:var(--bg);padding:10px 0 calc(8px + env(safe-area-inset-bottom))}
+.acts .pri{flex:1}
+.del{color:var(--coral)}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 18px;border-radius:999px;font-size:15px;z-index:10;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px)}
+.toast[hidden]{display:none}
+.toast button{min-height:36px;background:transparent;border:0;color:var(--sun);font-weight:600;padding:0 10px}
+.toast button[hidden]{display:none}
+</style>
+<div class="back" id="back" hidden>
+  <form class="sheet" id="f">
+    <div class="grab"></div>
+    <h3 id="fT">기록</h3>
+    <label class="f"><span>날짜</span><input type="date" id="fDate" required></label>
+    <fieldset class="f"><legend>출혈</legend><div class="seg">
+      <label><input type="radio" name="bleed" value=""><span>없음</span></label>
+      <label><input type="radio" name="bleed" value="start"><span>생리 시작</span></label>
+      <label><input type="radio" name="bleed" value="flow"><span>생리 중</span></label>
+      <label><input type="radio" name="bleed" value="spot"><span>소량 출혈</span></label>
+    </div>
+    <div class="seg" style="margin-top:6px">
+      <label><input type="radio" name="flow" value=""><span>양 기록 안 함</span></label>
+      <label><input type="radio" name="flow" value="적음"><span>적음</span></label>
+      <label><input type="radio" name="flow" value="보통"><span>보통</span></label>
+      <label><input type="radio" name="flow" value="많음"><span>많음</span></label>
+    </div></fieldset>
+    <div class="f" id="lhBox"><span>배테기 (누르면 삭제)</span>
+      <div class="lhs" id="lhs"></div>
+      <div class="two"><input type="time" id="lhT" aria-label="검사 시각"><input type="number" id="lhV" step="0.1" inputmode="decimal" placeholder="수치" aria-label="배테기 수치"><button type="button" id="lhAdd">추가</button></div>
+    </div>
+    <div class="f"><span>관계</span><div class="two" style="grid-template-columns:auto minmax(0,1fr)"><label class="chk"><input type="checkbox" id="fSex">했음</label><input type="time" id="fSexT" aria-label="관계 시각"></div></div>
+    <div class="g2">
+      <label class="f"><span>점액</span><select id="fMucus"><option value="">기록 안 함</option><option>건조·거의 없음</option><option>크림·끈적</option><option>물 같음</option><option>투명·늘어남</option><option>아이보리·늘어남</option><option>기타</option></select></label>
+      <label class="f"><span>기초체온 (℃)</span><input type="number" id="fBbt" step="0.01" inputmode="decimal" placeholder="36.50"></label>
+    </div>
+    <fieldset class="f"><legend>증상</legend><div class="mul" id="fSym"></div></fieldset>
+    <fieldset class="f"><legend>기분</legend><div class="seg" id="fMood"></div></fieldset>
+    <fieldset class="f"><legend>복용</legend><div class="mul" id="fMeds"></div></fieldset>
+    <div class="g2">
+      <label class="f"><span>난포 크기 (mm)</span><input type="number" id="fFol" step="0.1" inputmode="decimal"></label>
+      <label class="f"><span>임신테스트</span><select id="fPreg"><option value="">안 함</option><option>음성</option><option>희미한 선</option><option>양성</option></select></label>
+    </div>
+    <label class="f"><span>병원 일정·진료 내용</span><input id="fAppt" placeholder="예: 배란초음파 예약, 혈액검사"></label>
+    <label class="f"><span>메모</span><textarea id="fNote" style="min-height:80px" placeholder="그 밖에 기억할 것"></textarea></label>
+    <div class="acts"><button class="pri" type="submit">저장</button><button type="button" id="fClose">닫기</button><button type="button" class="del" id="fDel">삭제</button></div>
+  </form>
+</div>
+<div class="toast" id="toast" hidden><span id="toastT"></span><button id="toastU" hidden>되돌리기</button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const fd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return fd(d)};
+const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const md=s=>{const d=pd(s);return (d.getMonth()+1)+'/'+d.getDate()};
+const wd=s=>'일월화수목금토'[pd(s).getDay()];
+const hm=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const today=fd(new Date());
+const BL={start:'생리 시작',flow:'생리 중',spot:'소량 출혈'};
+const SYM=['아랫배 통증','허리 통증','유방 통증','배란통','두통','피로','붓기','메스꺼움','여드름'];
+const MOOD=['좋음','보통','예민','우울','불안'];
+const DEF={lhPos:8,memo:'',meds:['엽산','이노시톨'],luteal:14,charName:'꼬물이'};
+const CN=()=>(meta.charName||'꼬물이').slice(0,8);
+// original mascot: 턱받이 꼬물이 (a baby with a curl, pink ribbon and a heart bib). mood: rest|grow|heart|sun|calm|test|hi
+function charSvg(mood,cls){
+  const SK='#FFE3D5',SK2='#FFD2C0',INK='#4B1528',HR='#9A6A52',cx=50,y=48;
+  const em=mood==='rest'?'sleep':(mood==='heart'||mood==='calm')?'happy':mood==='sun'?'star':'base';
+  const lx=cx-10,rx=cx+10;
+  let eyes;
+  if(em==='happy')eyes='<path d="M'+(lx-4.5)+' '+(y+1)+'q4.5-5.5 9 0M'+(rx-4.5)+' '+(y+1)+'q4.5-5.5 9 0" stroke="'+INK+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+  else if(em==='sleep')eyes='<path d="M'+(lx-4.5)+' '+y+'q4.5 4 9 0M'+(rx-4.5)+' '+y+'q4.5 4 9 0" stroke="'+INK+'" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+  else if(em==='star')eyes='<ellipse cx="'+lx+'" cy="'+y+'" rx="3.9" ry="4.7" fill="'+INK+'"/><ellipse cx="'+rx+'" cy="'+y+'" rx="3.9" ry="4.7" fill="'+INK+'"/><circle cx="'+(lx+1.3)+'" cy="'+(y-1.7)+'" r="1.7" fill="#fff"/><circle cx="'+(rx+1.3)+'" cy="'+(y-1.7)+'" r="1.7" fill="#fff"/><circle cx="'+(lx-1.4)+'" cy="'+(y+1.8)+'" r=".9" fill="#fff"/><circle cx="'+(rx-1.4)+'" cy="'+(y+1.8)+'" r=".9" fill="#fff"/>';
+  else eyes='<ellipse cx="'+lx+'" cy="'+y+'" rx="3.4" ry="4.2" fill="'+INK+'"/><ellipse cx="'+rx+'" cy="'+y+'" rx="3.4" ry="4.2" fill="'+INK+'"/><circle cx="'+(lx+1.2)+'" cy="'+(y-1.5)+'" r="1.3" fill="#fff"/><circle cx="'+(rx+1.2)+'" cy="'+(y-1.5)+'" r="1.3" fill="#fff"/>';
+  const cheeks='<ellipse cx="'+(cx-17)+'" cy="'+(y+8)+'" rx="4.6" ry="2.8" fill="#F7A8B8" opacity=".8"/><ellipse cx="'+(cx+17)+'" cy="'+(y+8)+'" rx="4.6" ry="2.8" fill="#F7A8B8" opacity=".8"/>';
+  const mouth=em==='sleep'?'<circle cx="'+cx+'" cy="'+(y+11)+'" r="3.6" fill="#7FD8B8"/><rect x="'+(cx-6)+'" y="'+(y+8.5)+'" width="12" height="3" rx="1.5" fill="#5DCAA5"/>':(em==='happy'||em==='star')?'<path d="M'+(cx-4)+' '+(y+7)+'q4 6 8 0z" fill="#D4537E"/>':'<path d="M'+(cx-3.5)+' '+(y+8)+'q3.5 3 7 0" stroke="'+INK+'" stroke-width="2" fill="none" stroke-linecap="round"/>';
+  const heart=(x,yy,c)=>'<path d="M'+x+' '+(yy+4)+'c-3-4-9-2-7 3 1 2 5 5 7 6 2-1 6-4 7-6 2-5-4-7-7-3z" fill="'+c+'"/>';
+  const body='<ellipse cx="40" cy="95" rx="6" ry="3.5" fill="'+SK2+'"/><ellipse cx="60" cy="95" rx="6" ry="3.5" fill="'+SK2+'"/><ellipse cx="50" cy="84" rx="21" ry="12" fill="#FFFFFF"/><path d="M31 82q19 9 38 0" stroke="#F4C0D1" stroke-width="2" fill="none"/><circle cx="28" cy="74" r="6" fill="'+SK2+'"/><circle cx="72" cy="74" r="6" fill="'+SK2+'"/>';
+  const headG='<circle cx="50" cy="46" r="29" fill="'+SK+'"/><circle cx="21" cy="48" r="5" fill="'+SK2+'"/><circle cx="79" cy="48" r="5" fill="'+SK2+'"/><path d="M50 14q-3-9 4-11 7-1 6 6-1 5-6 3" stroke="'+HR+'" stroke-width="2.6" fill="none" stroke-linecap="round"/><g transform="translate(50 22) scale(.56)"><g><path d="M-5 6C-15 9-30 10-36 14-38 22-30 30-22 32-16 28-10 18-5 10Z" fill="#FF8A91" stroke="#F26B72" stroke-width="1.8" stroke-linejoin="round"/><path d="M-6-2C-14-12-28-18-36-14-42-10-40 4-36 12-30 18-16 12-6 6Z" fill="#FF9AA0" stroke="#F26B72" stroke-width="1.8" stroke-linejoin="round"/><path d="M-31-9C-35-3-34 5-31 9" stroke="#F26B72" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".7"/><path d="M-6 0C-13-4-21-4-22 0-22 4-13 4-6 3" stroke="#F26B72" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><g transform="scale(-1 1)"><path d="M-5 6C-15 9-30 10-36 14-38 22-30 30-22 32-16 28-10 18-5 10Z" fill="#FF8A91" stroke="#F26B72" stroke-width="1.8" stroke-linejoin="round"/><path d="M-6-2C-14-12-28-18-36-14-42-10-40 4-36 12-30 18-16 12-6 6Z" fill="#FF9AA0" stroke="#F26B72" stroke-width="1.8" stroke-linejoin="round"/><path d="M-31-9C-35-3-34 5-31 9" stroke="#F26B72" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".7"/><path d="M-6 0C-13-4-21-4-22 0-22 4-13 4-6 3" stroke="#F26B72" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><rect x="-7.5" y="-8" width="15" height="16" rx="3.5" fill="#FF9AA0" stroke="#F26B72" stroke-width="1.8"/></g>';
+  const bib='<path d="M36 72q14 10 28 0q0 14-14 14t-14-14z" fill="#F4C0D1"/>'+heart(50,74,'#fff');
+  const prop={rest:'<path d="M80 10h6l-6 6h6M88 2h4l-4 4h4" stroke="#7F77DD" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    heart:heart(84,8,'#D4537E'),
+    sun:'<circle cx="86" cy="14" r="6.5" fill="#FFE14D"/><path d="M86 3v3M86 22v3M75 14h3M94 14h3M78 6l2 2M92 20l2 2M94 6l-2 2M80 20l-2 2" stroke="#FFE14D" stroke-width="2.2" stroke-linecap="round"/>',
+    calm:'<path d="M86 6a8 8 0 1 0 7 11 6.5 6.5 0 1 1-7-11z" fill="#FFE14D"/>',
+    test:'<g transform="rotate(20 80 70)"><rect x="76" y="50" width="8" height="28" rx="3" fill="#fff" stroke="#ED93B1" stroke-width="1.5"/><path d="M78 58h4M78 62h4" stroke="#D4537E" stroke-width="1.6"/></g>',
+    grow:'<path d="M84 8l1.4 3 3 .4-2.2 2 .6 3-2.8-1.5-2.8 1.5.6-3-2.2-2 3-.4z" fill="#FFE14D"/>',hi:''}[mood]||'';
+  return '<svg class="'+(cls||'')+'" viewBox="0 0 100 100" aria-hidden="true">'+body+headG+eyes+cheeks+mouth+bib+prop+'</svg>';
+}
+const BLANK={bleed:'',flow:'',lh:[],sex:false,sexTime:'',mucus:'',bbt:null,sym:[],mood:'',meds:[],follicle:null,preg:'',appt:'',note:''};
+let days={},meta={...DEF},loaded=false;
+let vi=null,cy=pd(today).getFullYear(),cm=pd(today).getMonth(),sel=today,editing=null,lhTmp=[],scrolled=false;
+const isPer=e=>!!e&&(e.bleed==='start'||e.bleed==='flow');
+const maxLH=e=>Math.max(0,...((e&&e.lh)||[]).map(r=>+r.v||0));
+const LUT=()=>+meta.luteal||14;
+const POS=()=>+meta.lhPos||8;
+
+let tt;
+function toast(t,undo){$('toastT').textContent=t;$('toastU').hidden=!undo;$('toastU').onclick=()=>{$('toast').hidden=true;undo&&undo()};$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,undo?5000:2400)}
+
+function cycles(){
+  const st=Object.keys(days).filter(d=>days[d].bleed==='start').sort();
+  const lens=st.slice(1).map((d,i)=>diff(st[i],d)),rec=lens.slice(-3);
+  const avg=rec.length?Math.round(rec.reduce((a,b)=>a+b,0)/rec.length):30;
+  const last=Object.keys(days).sort().pop()||today;
+  return st.map((s,i)=>{const nx=st[i+1];let pl=0;for(let d=s;isPer(days[d]);d=add(d,1))pl++;
+    return {start:s,end:nx?add(nx,-1):[add(s,avg-1),today,last].sort().pop(),len:nx?diff(s,nx):null,cur:!nx,avg,pl}});
+}
+function est(c){
+  const pos=Object.keys(days).filter(d=>d>=c.start&&d<=c.end&&maxLH(days[d])>=POS()).sort();
+  if(!pos.length)return {pos:null,rows:[]};
+  const p=pos[0],o1=add(p,1),o2=add(p,2),L=LUT();
+  return {pos:p,o1,o2,rows:[
+    {k:o1,d:md(o1)+'–'+md(o2),b:'배란 예상 (추정)',n:'첫 양성 '+md(p)+' 기준 24~36시간 전후. 배란이 확인된 것은 아니에요.'},
+    {k:o2,d:md(o2)+'–'+md(add(p,3)),b:'배란 확인 초음파 (선택)',n:'난포 파열이나 황체를 확인하고 싶을 때 고려해요.'},
+    {k:add(o1,7),d:md(add(o1,7))+' 전후',b:'프로게스테론 검사 (선택)',n:'예상 배란 약 7일 뒤. 휴진일이면 앞뒤로 조정하세요.'},
+    {k:add(o1,10),d:md(add(o1,10))+'부터',b:'얼리 임신테스트',n:'너무 이르면 정확도가 낮아요.'},
+    {k:add(o1,L),d:md(add(o1,L))+'–'+md(add(o2,L)),b:'임신테스트·생리 예정',n:'아침 첫 소변으로 검사하면 좋아요.'}
+  ]};
+}
+function pred(cs){
+  const P={},mark=(d,k)=>{(P[d]=P[d]||{})[k]=true};
+  const now=cs[cs.length-1],avg=now.avg,E=est(now),L=LUT();
+  const pl=cs.map(c=>c.pl).filter(n=>n>1);
+  const plen=pl.length?Math.round(pl.reduce((a,b)=>a+b,0)/pl.length):5;
+  for(const c of cs){const e=est(c);if(e.o1){mark(e.o1,'ov');mark(e.o2,'ov')}}
+  let ovA,ovB,next;
+  if(E.pos){ovA=E.o1;ovB=E.o2;next=add(E.o1,L)}else{next=add(now.start,avg);ovA=ovB=add(next,-L);if(ovA>now.start)mark(ovA,'ov')}
+  const fwA=add(ovA,-5),fwB=add(ovB,1);
+  if(fwB>=now.start)for(let d=fwA<now.start?now.start:fwA;d<=fwB;d=add(d,1))mark(d,'fw');
+  const late=next<today?diff(next,today):0,base=late?add(today,1):next;
+  for(let k=0;k<4;k++){const s=add(base,avg*k);for(let i=0;i<plen;i++)mark(add(s,i),'pp');
+    if(k>0){const o=add(s,-L);mark(o,'ov');for(let i=-5;i<=1;i++)mark(add(o,i),'fw')}}
+  return {P,E,next,late,ovA,ovB,fwA,fwB,pos:E.pos,plen};
+}
+const cycOf=(cs,d)=>{for(let i=cs.length-1;i>=0;i--)if(cs[i].start<=d)return i;return -1};
+
+function chips(e){
+  const c=[];if(!e)return '';
+  if(e.bleed)c.push('<span class="chip c">'+BL[e.bleed]+(e.flow?' · '+esc(e.flow):'')+'</span>');
+  for(const r of (e.lh||[]))c.push('<span class="chip'+(+r.v>=POS()?' y':'')+'">배테기 '+esc(r.v)+(r.t?' · '+esc(r.t):'')+'</span>');
+  if(e.sex)c.push('<span class="chip">♥ 관계'+(e.sexTime?' · '+esc(e.sexTime):'')+'</span>');
+  if(e.mucus)c.push('<span class="chip">점액 '+esc(e.mucus)+'</span>');
+  if(e.bbt)c.push('<span class="chip">체온 '+esc(e.bbt)+'℃</span>');
+  for(const s of (e.sym||[]))c.push('<span class="chip">'+esc(s)+'</span>');
+  if(e.mood)c.push('<span class="chip">기분 '+esc(e.mood)+'</span>');
+  for(const m of (e.meds||[]))c.push('<span class="chip m">'+esc(m)+' 복용</span>');
+  if(e.follicle)c.push('<span class="chip">난포 '+esc(e.follicle)+'mm</span>');
+  if(e.preg)c.push('<span class="chip">임테기 '+esc(e.preg)+'</span>');
+  if(e.appt)c.push('<span class="chip">병원 '+esc(e.appt)+'</span>');
+  return c.join('');
+}
+function arc(r,a0,a1){const p=a=>(160+r*Math.sin(a)).toFixed(2)+' '+(160-r*Math.cos(a)).toFixed(2);return 'M'+p(a0)+'A'+r+' '+r+' 0 '+(a1-a0>Math.PI?1:0)+' 1 '+p(a1)}
+
+function renderHome(cs,pr){
+  const d0=pd(today);$('todayLbl').textContent=(d0.getMonth()+1)+'월 '+d0.getDate()+'일 ('+wd(today)+')';
+  $('rChar').innerHTML=charSvg('hi','chr');
+  if(!cs.length){$('rS').textContent=loaded?'주기 기록이 없어요':'불러오는 중…';$('rBig').textContent=loaded?'시작일 입력':' ';$('ring').innerHTML='<circle class="rf" cx="160" cy="160" r="128" stroke-width="26" fill="none"/>';return}
+  const now=cs[cs.length-1],n=diff(now.start,today)+1;
+  const N=Math.max(diff(now.start,pr.next),n,1),g=Math.min(.022,Math.PI/N*.22);
+  let h='';
+  for(let i=0;i<N;i++){const d=add(now.start,i),e=days[d],p=pr.P[d]||{};
+    let col=d<=today?'rp':'rf';
+    if(isPer(e))col='rper';else if(e&&e.bleed==='spot')col='rsp';else if(p.ov)col='rov';else if(p.fw)col=d<=today?'rfw':'rfwf';
+    h+='<path class="'+col+'" d="'+arc(128,2*Math.PI*i/N+g,2*Math.PI*(i+1)/N-g)+'" stroke-width="26" fill="none"/>';
+    const am=2*Math.PI*(i+.5)/N;
+    if(e&&e.sex)h+='<text x="'+(160+96*Math.sin(am)).toFixed(1)+'" y="'+(160-96*Math.cos(am)+5).toFixed(1)+'" text-anchor="middle" font-size="14" fill="#EE6A92">♥</text>';
+    if(maxLH(e)>=POS())h+='<circle cx="'+(160+152*Math.sin(am)).toFixed(1)+'" cy="'+(160-152*Math.cos(am)).toFixed(1)+'" r="4" fill="#E8A900"/>';
+  }
+  const ti=Math.min(n,N)-1,am=2*Math.PI*(ti+.5)/N;
+  h+='<circle cx="'+(160+128*Math.sin(am)).toFixed(1)+'" cy="'+(160-128*Math.cos(am)).toFixed(1)+'" r="16" class="rtd" stroke-width="5"/>';
+  h+='<text x="160" y="16" text-anchor="middle" font-size="13" class="rtx">1일</text>';
+  $('ring').innerHTML=h;
+  let inPer=false;{let d=now.start;while(d<=today&&isPer(days[d]))d=add(d,1);inPer=d>today}
+  let ph,ch='낮음';
+  if(isPer(days[today])||inPer)ph='생리 중';
+  else if(pr.late)ph='생리 예정일 지남';
+  else if(today>=pr.ovA&&today<=pr.ovB)ph='배란 예상일';
+  else if(today>=pr.fwA&&today<=pr.fwB)ph='가임기';
+  else if(today<pr.fwA)ph='난포기';
+  else ph='황체기';
+  if(today>=add(pr.ovA,-2)&&today<=pr.ovB)ch='높음';else if(today>=pr.fwA&&today<=pr.fwB)ch='보통';
+  $('rS').textContent=md(now.start)+' 시작한 주기';
+  $('rBig').textContent=n+'일차';
+  $('rPh').hidden=false;$('rPh').textContent=ph;
+  const te=days[today],tpos=maxLH(te)>=POS(),tlh=!!(te&&te.lh&&te.lh.length);
+  const MO={'생리 중':'rest','난포기':'grow','가임기':'heart','배란 예상일':'sun','황체기':'calm','생리 예정일 지남':'test'};
+  let mo=MO[ph],msg,sub;
+  if(ph==='생리 중'){msg='생리 중이에요. 오늘은 따뜻하게 푹 쉬어요.';sub='생리 양을 같이 적어 두면 다음 예측이 더 정확해져요.'}
+  else if(ph==='난포기'){msg='난포가 자라고 있어요. 가임기까지 '+diff(today,pr.fwA)+'일 남았어요.';sub='가임기 며칠 전부터 배테기를 시작해 보세요.'}
+  else if(ph==='가임기'){msg='가임기예요! 임신 가능성 '+ch+' (추정)';sub=tlh?'오늘 배테기 기록 완료. 저녁에 한 번 더 해 봐도 좋아요.':'오늘 배테기는 아직이에요. 매일 비슷한 시간대에 해 보세요.'}
+  else if(ph==='배란 예상일'){msg='오늘은 배란 예상일이에요 (추정). 임신 가능성 '+ch+'!';sub='배란은 초음파나 혈액검사로만 확인할 수 있어요.'}
+  else if(ph==='황체기'){msg='배란 뒤 기다리는 시기예요. 조금만 기다려요.';sub='임신테스트는 '+md(pr.next)+' 전후에 하면 정확해요.'}
+  else {msg='생리 예정일이 '+pr.late+'일 지났어요.';sub='아침 첫 소변으로 임신테스트를 해 보세요.'}
+  if(tpos&&ph!=='생리 중'){mo='sun';msg='오늘 배테기 양성이에요! 앞으로 1~2일이 배란 예상 시기예요.';sub='배란이 확인된 것은 아니에요. 다음 검사로 흐름을 지켜봐요.'}
+  $('rChar').innerHTML=charSvg(mo,'chr');
+  $('bub').hidden=false;$('bName').textContent=CN();$('bMsg').textContent=msg;$('bSub').textContent=sub;
+  const dd=[];
+  dd.push(pr.late?'생리 예정일 <b>'+pr.late+'일 지남</b>':'생리 예정 <b>D-'+diff(today,pr.next)+'</b> · '+md(pr.next));
+  if(today<pr.fwA)dd.push('가임기 <b>D-'+diff(today,pr.fwA)+'</b>');else if(today<=pr.fwB)dd.push('<b>가임기</b> ~'+md(pr.fwB));
+  dd.push('배란 예상 <b>'+md(pr.ovA)+(pr.ovB!==pr.ovA?'–'+md(pr.ovB):'')+'</b> · '+(pr.pos?'배테기 기준':'평균 기준'));
+  $('dd').innerHTML=dd.map(x=>'<span>'+x+'</span>').join('');
+  // today card
+  const e=days[today];
+  $('tTitle').textContent='오늘 기록';$('tSub').textContent='주기 '+n+'일차';
+  $('tChips').innerHTML=chips(e)||'<span class="mini">'+charSvg('hi')+'<span class="mut sm">'+esc(CN())+': 오늘 기록이 아직 없어요. 배테기나 컨디션을 남겨 줄래요?</span></span>';
+  $('qSex').classList.toggle('on',!!(e&&e.sex));
+  $('tMeds').innerHTML=(meta.meds||[]).length?'<span>오늘 복용</span>'+meta.meds.map(m=>'<button class="tg" data-m="'+esc(m)+'" aria-pressed="'+!!(e&&(e.meds||[]).includes(m))+'">'+esc(m)+'</button>').join(''):'';
+  // plan
+  const rows=[{k:pr.fwA,d:md(pr.fwA)+'–'+md(pr.fwB),b:'가임기 (추정)',n:'예상 배란일 5일 전부터 배란 다음 날까지예요.'}].concat(pr.E.rows);
+  if(!pr.pos)rows.push({k:pr.ovA,d:md(pr.ovA)+' 전후',b:'배란 예상 (평균 기준)',n:'배테기 양성이 기록되면 다시 계산해요.'},{k:pr.next,d:md(pr.next)+' 전후',b:'생리 예정',n:'최근 3주기 평균 '+now.avg+'일 기준이에요.'});
+  const ap=Object.keys(days).filter(d=>d>=today&&days[d].appt).sort().slice(0,5).map(d=>({k:d,d:md(d)+' ('+wd(d)+')',b:'병원 · '+esc(days[d].appt),n:'기록한 병원 일정이에요.',ap:1}));
+  const all=rows.filter(r=>r.k>=add(today,-3)||r.k>=pr.fwA).concat(ap).sort((a,b)=>a.k<b.k?-1:1);
+  $('plan').innerHTML=all.map(r=>'<div class="row'+(r.ap?' ap':'')+'"><span class="d">'+r.d+'</span><span><b>'+r.b+'</b><span class="sm mut">'+r.n+'</span></span></div>').join('');
+  // strip
+  let s='';const end=[now.end,add(pr.next,-1)].sort().pop();
+  for(let i=0;i<=diff(now.start,end);i++){const d=add(now.start,i),e=days[d]||{},m=maxLH(e),p=pr.P[d]||{};
+    let c='col';if(isPer(e))c+=' pr';if(e.bleed==='spot')c+=' sp';if(m>=POS())c+=' pos';if(p.ov)c+=' ov';if(d===today)c+=' td';if(d>today)c+=' fu';
+    s+='<button class="'+c+'" data-d="'+d+'" aria-label="'+md(d)+' 기록"><span class="bar"><i style="height:'+Math.min(100,m*10)+'%"></i></span><span class="v">'+(m?esc(m):'')+'</span><span class="cd">'+(i+1)+'</span><span class="dt">'+md(d)+'</span><span class="mk">'+(e.sex?'♥':'')+'</span></button>'}
+  $('strip').innerHTML=s;
+  if(!scrolled&&!$('v-home').hidden){const t=$('strip').querySelector('.td');if(t){$('strip').scrollLeft=t.offsetLeft-$('strip').clientWidth/2;scrolled=true}}
+}
+
+function renderCal(cs,pr){
+  $('calT').textContent=cy+'년 '+(cm+1)+'월';
+  const sw=new Date(cy,cm,1).getDay(),nd=new Date(cy,cm+1,0).getDate(),P=pr?pr.P:{};
+  let h='일월화수목금토'.split('').map((w,i)=>'<span class="wk'+(i===0?' su':i===6?' sa':'')+'">'+w+'</span>').join('');
+  for(let i=0;i<sw;i++)h+='<span></span>';
+  for(let i=1;i<=nd;i++){const d=fd(new Date(cy,cm,i)),e=days[d]||{},p=P[d]||{},m=maxLH(e);
+    let c='day';
+    if(isPer(e))c+=' per';else if(p.pp&&d>today)c+=' pp';else if(p.fw)c+=' fw';
+    if(e.bleed==='spot')c+=' sp';if(p.ov)c+=' ov';if(d===today)c+=' td';if(d===sel)c+=' sel';
+    let ic='';
+    if(e.sex)ic+='<span class="hx">♥</span>';
+    if(e.lh&&e.lh.length)ic+='<i class="dot '+(m>=POS()?'d-lhp':'d-lh')+'"></i>';
+    if(e.follicle)ic+='<i class="dot d-us"></i>';
+    if(e.preg)ic+='<i class="dot d-pg"></i>';
+    if(e.appt)ic+='<i class="dot d-ap"></i>';
+    h+='<button class="'+c+'" data-d="'+d+'" aria-pressed="'+(d===sel)+'" aria-label="'+md(d)+(p.pp?', 생리 예정':'')+(p.fw?', 가임기':'')+(p.ov?', 배란 예상':'')+'"><span class="n">'+i+'</span><span class="ic">'+ic+'</span></button>'}
+  $('cal').innerHTML=h;
+  // day info
+  const e=days[sel],p=P[sel]||{},ci=cycOf(cs,sel);
+  const tags=[];if(p.pp&&sel>today&&!isPer(e))tags.push('<span class="chip c">생리 예정</span>');if(p.fw)tags.push('<span class="chip m">가임기 (추정)</span>');if(p.ov)tags.push('<span class="chip y">배란 예상</span>');
+  $('dinfo').innerHTML='<h3>'+(pd(sel).getMonth()+1)+'월 '+pd(sel).getDate()+'일 ('+wd(sel)+')</h3><span class="mut sm">'+(ci>=0?'주기 '+(diff(cs[ci].start,sel)+1)+'일차':'주기 기록 전')+(sel===today?' · 오늘':'')+'</span>'+(tags.length?'<div class="tags">'+tags.join('')+'</div>':'')+'<div class="chips" style="margin-top:8px">'+(chips(e)||'<span class="mut sm">기록이 없어요.</span>')+'</div>'+(e&&e.note?'<p class="note">'+esc(e.note)+'</p>':'')+'<button id="dEdit">'+(e?'기록 수정하기':'이 날 기록하기')+'</button>';
+  // list
+  if(!cs.length){$('list').innerHTML='';$('cyLabel').textContent='';return}
+  const ci2=cs.length-1;if(vi===null||vi>ci2)vi=ci2;const c=cs[vi],cend=c.cur&&pr?[c.end,add(pr.next,-1)].sort().pop():c.end;
+  $('cyLabel').textContent=md(c.start)+' – '+md(cend)+(c.cur?' · 이번 주기':' · '+c.len+'일');
+  $('prev').disabled=vi===0;$('next').disabled=vi===ci2;
+  const ks=Object.keys(days).filter(d=>d>=c.start&&d<=cend).sort().reverse();
+  $('list').innerHTML=ks.map(d=>{const e=days[d];return '<button class="ent" data-d="'+d+'"><span class="d"><b>'+md(d)+' ('+wd(d)+')</b><span class="sm mut">'+(diff(c.start,d)+1)+'일차</span></span><span><span class="chips">'+chips(e)+'</span>'+(e.note?'<p class="note">'+esc(e.note)+'</p>':'')+'</span></button>'}).join('')||'<p class="empty">이 주기에는 기록이 없어요.</p>';
+}
+
+function chart(svg,series,o){
+  const w=svg.clientWidth||320,h=220,pl=36,pr=12,pt=12,pb=28;
+  const X=x=>pl+(x-1)/Math.max(1,o.xmax-1)*(w-pl-pr),Y=y=>pt+(o.ymax-y)/(o.ymax-o.ymin)*(h-pt-pb);
+  let s='';
+  for(const t of o.yt)s+='<line class="gl" x1="'+pl+'" x2="'+(w-pr)+'" y1="'+Y(t)+'" y2="'+Y(t)+'"/><text class="tx" x="'+(pl-6)+'" y="'+(Y(t)+4)+'" text-anchor="end">'+t+'</text>';
+  for(let x=1;x<=o.xmax;x+=x===1?6:7)s+='<text class="tx" x="'+X(x)+'" y="'+(h-8)+'" text-anchor="middle">'+x+'일</text>';
+  if(o.thr!=null)s+='<line class="th" x1="'+pl+'" x2="'+(w-pr)+'" y1="'+Y(o.thr)+'" y2="'+Y(o.thr)+'"/>';
+  for(const se of series){if(!se.pts.length)continue;
+    s+='<polyline points="'+se.pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')+'" fill="none" stroke="'+se.c+'" stroke-width="'+se.w+'" stroke-linejoin="round"/>';
+    s+=se.pts.map(p=>'<circle cx="'+X(p[0]).toFixed(1)+'" cy="'+Y(p[1]).toFixed(1)+'" r="'+(se.w>2?4:3)+'" fill="'+se.c+'"/>').join('')}
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('height',h);svg.innerHTML=s;
+}
+const COLS=[['#EE6A92',3],['#A98BE0',2],['#D5C6F2',2]];
+function renderStats(cs){
+  if(!cs.length){$('tiles').innerHTML='';return}
+  const now=cs[cs.length-1],n=diff(now.start,today)+1,done=cs.filter(c=>c.len),pls=cs.filter(c=>c.pl>1);
+  const apl=pls.length?(pls.reduce((a,c)=>a+c.pl,0)/pls.length).toFixed(0):'–';
+  const t=[['이번 주기','<b>'+n+'<small>일째</small></b>',1],['최근 3주기 평균','<b>'+now.avg+'<small>일</small></b>'],['지난 주기','<b>'+(done.length?done[done.length-1].len:'–')+'<small>일</small></b>'],['평균 생리 기간','<b>'+apl+'<small>일</small></b>']];
+  $('tiles').innerHTML=t.map(x=>'<div class="tile'+(x[2]?' h':'')+'"><span>'+x[0]+'</span>'+x[1]+'</div>').join('');
+  const last=cs.slice(-3).reverse();
+  const lser=last.map((c,i)=>({c:COLS[i][0],w:COLS[i][1],l:md(c.start)+' 주기'+(c.cur?' (이번)':''),pts:Object.keys(days).filter(d=>d>=c.start&&d<=c.end&&days[d].lh&&days[d].lh.length).sort().map(d=>[diff(c.start,d)+1,maxLH(days[d])])}));
+  const xmax=Math.min(50,Math.max(35,...last.map(c=>c.len||n)));
+  $('lhKey').innerHTML=lser.filter(s=>s.pts.length).map(s=>'<span><i style="background:'+s.c+'"></i>'+s.l+'</span>').join('');
+  chart($('lhc'),lser.slice().reverse(),{xmax,ymin:0,ymax:10,yt:[0,2,4,6,8,10],thr:POS()});
+  const bser=last.slice(0,2).map((c,i)=>({c:COLS[i][0],w:COLS[i][1],l:md(c.start)+' 주기',pts:Object.keys(days).filter(d=>d>=c.start&&d<=c.end&&days[d].bbt).sort().map(d=>[diff(c.start,d)+1,+days[d].bbt])}));
+  const bv=bser.flatMap(s=>s.pts.map(p=>p[1]));
+  $('bbE').hidden=!!bv.length;$('bbc').style.display=bv.length?'':'none';
+  if(bv.length){const lo=Math.floor((Math.min(...bv)-.2)*10)/10,hi=Math.ceil((Math.max(...bv)+.2)*10)/10,yt=[];for(let v=lo;v<=hi+1e-9;v+=.2)yt.push(+v.toFixed(1));
+    $('bbKey').innerHTML=bser.filter(s=>s.pts.length).map(s=>'<span><i style="background:'+s.c+'"></i>'+s.l+'</span>').join('');
+    chart($('bbc'),bser.slice().reverse(),{xmax,ymin:lo,ymax:hi,yt,thr:null})}else $('bbKey').innerHTML='';
+  $('hist').innerHTML=done.map(c=>'<div class="hr"><b>'+md(c.start)+'</b><span style="width:'+Math.min(100,c.len/45*100)+'%"></span><em>'+c.len+'일</em></div>').join('')+'<div class="hr cur"><b>'+md(now.start)+'</b><span style="width:'+Math.min(100,n/45*100)+'%"></span><em>'+n+'일~</em></div>';
+  $('phist').innerHTML=pls.map(c=>'<div class="hr p"><b>'+md(c.start)+'</b><span style="width:'+Math.min(100,c.pl/10*100)+'%"></span><em>'+c.pl+'일</em></div>').join('')||'<p class="empty">생리 시작과 생리 중 날짜를 기록하면 기간이 계산돼요.</p>';
+  const cnt={};for(const d in days)for(const s of (days[d].sym||[]))cnt[s]=(cnt[s]||0)+1;
+  const sk=Object.entries(cnt).sort((a,b)=>b[1]-a[1]),mx=sk.length?sk[0][1]:1;
+  $('shist').innerHTML=sk.map(([k,v])=>'<div class="hr"><b>'+esc(k)+'</b><span style="width:'+(v/mx*100)+'%;background:#f39bb0"></span><em>'+v+'회</em></div>').join('')||'<p class="empty">기록 창에서 증상을 체크하면 많이 겪는 증상을 모아 보여 드려요.</p>';
+}
+function renderInfo(){
+  $('medList').innerHTML=(meta.meds||[]).map((m,i)=>'<button data-i="'+i+'">'+esc(m)+' ✕</button>').join('')||'<span class="mut sm">아직 없어요.</span>';
+}
+function render(){
+  const cs=cycles(),pr=cs.length?pred(cs):null;
+  renderHome(cs,pr);renderCal(cs,pr);renderStats(cs);renderInfo();
+}
+
+// form
+const tog=(name,arr,type)=>arr.map(v=>'<label><input type="'+type+'" name="'+name+'" value="'+esc(v)+'"><span>'+esc(v)+'</span></label>').join('');
+function open(d,focusLH){
+  editing=days[d]?d:null;const e={...BLANK,...(days[d]||{})};
+  $('fT').textContent=(pd(d).getMonth()+1)+'월 '+pd(d).getDate()+'일 ('+wd(d)+') 기록';
+  $('fDate').value=d;
+  for(const r of document.querySelectorAll('input[name=bleed]'))r.checked=r.value===(e.bleed||'');
+  for(const r of document.querySelectorAll('input[name=flow]'))r.checked=r.value===(e.flow||'');
+  lhTmp=(e.lh||[]).map(r=>({t:r.t||'',v:r.v}));drawLH();$('lhT').value=focusLH?hm():'';$('lhV').value='';
+  $('fSex').checked=!!e.sex;$('fSexT').value=e.sexTime||'';
+  $('fMucus').value=e.mucus||'';$('fBbt').value=e.bbt||'';
+  $('fSym').innerHTML=tog('sym',SYM.concat((e.sym||[]).filter(s=>!SYM.includes(s))),'checkbox');
+  for(const x of document.querySelectorAll('input[name=sym]'))x.checked=(e.sym||[]).includes(x.value);
+  $('fMood').innerHTML='<label><input type="radio" name="mood" value=""><span>안 함</span></label>'+tog('mood',MOOD,'radio');
+  for(const x of document.querySelectorAll('input[name=mood]'))x.checked=x.value===(e.mood||'');
+  const ml=(meta.meds||[]).concat((e.meds||[]).filter(m=>!(meta.meds||[]).includes(m)));
+  $('fMeds').innerHTML=ml.length?tog('meds',ml,'checkbox'):'<span class="mut sm">정보 탭에서 복용 약을 추가하면 여기서 체크할 수 있어요.</span>';
+  for(const x of document.querySelectorAll('input[name=meds]'))x.checked=(e.meds||[]).includes(x.value);
+  $('fFol').value=e.follicle||'';$('fPreg').value=e.preg||'';$('fAppt').value=e.appt||'';$('fNote').value=e.note||'';
+  $('fDel').hidden=!editing;
+  $('back').hidden=false;document.body.style.overflow='hidden';
+  $('f').scrollTop=0;
+  if(focusLH){$('lhBox').scrollIntoView({block:'center'});$('lhV').focus()}
+}
+function drawLH(){$('lhs').innerHTML=lhTmp.map((r,i)=>'<button type="button" data-i="'+i+'">'+esc(r.t||'시각 없음')+' · '+esc(r.v)+' ✕</button>').join('')}
+function close(){$('back').hidden=true;document.body.style.overflow=''}
+
+async function put(d,obj){
+  try{if(obj)localStorage.setItem('day:'+d,JSON.stringify(obj));else localStorage.removeItem('day:'+d);return true}
+  catch(err){toast('저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요');return false}
+}
+async function patchDay(d,patch,msg){
+  const old=days[d]?{...days[d]}:null;
+  const obj={...BLANK,...(old||{}),...patch,date:d,updated:Date.now()};
+  days[d]=obj;render();
+  if(await put(d,obj))toast(msg,async()=>{if(old){days[d]=old;render();await put(d,old)}else{delete days[d];render();await put(d,null)}});
+  else{if(old)days[d]=old;else delete days[d];render()}
+}
+async function saveMeta(m,msg){
+  meta={...meta,...m};render();
+  try{localStorage.setItem('meta:info',JSON.stringify(meta));toast(msg)}catch(e){toast('저장하지 못했어요')}
+}
+
+// views
+function show(){
+  const v=['home','cal','stats','info'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
+  for(const x of ['home','cal','stats','info'])$('v-'+x).hidden=x!==v;
+  for(const a of document.querySelectorAll('.tabs a'))a.setAttribute('aria-current',a.dataset.v===v?'page':'false');
+  window.scrollTo(0,0);render();
+}
+window.addEventListener('hashchange',show);
+
+$('fab').addEventListener('click',()=>open(today));
+$('qAll').addEventListener('click',()=>open(today));
+$('qLH').addEventListener('click',()=>open(today,true));
+$('qSex').addEventListener('click',()=>{const e=days[today];const on=!(e&&e.sex);patchDay(today,{sex:on,sexTime:on?hm():''},on?'오늘 관계를 기록했어요':'오늘 관계 기록을 지웠어요')});
+$('tMeds').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m,cur=(days[today]&&days[today].meds)||[],on=!cur.includes(m);patchDay(today,{meds:on?cur.concat(m):cur.filter(x=>x!==m)},on?m+' 복용 체크':m+' 체크 해제')});
+$('strip').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)open(b.dataset.d)});
+$('cal').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;if(sel===b.dataset.d){open(sel);return}sel=b.dataset.d;render()});
+$('dinfo').addEventListener('click',e=>{if(e.target.id==='dEdit')open(sel)});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)open(b.dataset.d)});
+$('calPrev').addEventListener('click',()=>{cm--;if(cm<0){cm=11;cy--}render()});
+$('calNext').addEventListener('click',()=>{cm++;if(cm>11){cm=0;cy++}render()});
+$('calToday').addEventListener('click',()=>{cy=pd(today).getFullYear();cm=pd(today).getMonth();sel=today;render()});
+$('prev').addEventListener('click',()=>{vi--;render()});
+$('next').addEventListener('click',()=>{vi++;render()});
+$('lhs').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){lhTmp.splice(+b.dataset.i,1);drawLH()}});
+$('lhAdd').addEventListener('click',()=>{const v=$('lhV').value;if(v===''){$('lhV').focus();return}lhTmp.push({t:$('lhT').value,v:+v});lhTmp.sort((a,b)=>a.t.localeCompare(b.t));$('lhV').value='';$('lhT').value='';drawLH()});
+$('fClose').addEventListener('click',close);
+$('back').addEventListener('click',e=>{if(e.target===$('back'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('back').hidden)close()});
+$('fDel').addEventListener('click',async()=>{if(!editing)return;const d=editing,old=days[d];delete days[d];render();close();if(await put(d,null))toast(md(d)+' 기록을 삭제했어요',async()=>{days[d]=old;render();await put(d,old)});else{days[d]=old;render()}});
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const d=$('fDate').value;if(!d)return;
+  if($('lhV').value!==''){lhTmp.push({t:$('lhT').value,v:+$('lhV').value});lhTmp.sort((a,b)=>a.t.localeCompare(b.t))}
+  const val=n=>(document.querySelector('input[name='+n+']:checked')||{}).value||'';
+  const all=n=>[...document.querySelectorAll('input[name='+n+']:checked')].map(x=>x.value);
+  const num=id=>$(id).value===''?null:+$(id).value;
+  const obj={date:d,bleed:val('bleed'),flow:val('flow'),lh:lhTmp,sex:$('fSex').checked,sexTime:$('fSex').checked?$('fSexT').value:'',mucus:$('fMucus').value,bbt:num('fBbt'),sym:all('sym'),mood:val('mood'),meds:all('meds'),follicle:num('fFol'),preg:$('fPreg').value,appt:$('fAppt').value.trim(),note:$('fNote').value.trim(),updated:Date.now()};
+  const empty=!obj.bleed&&!obj.lh.length&&!obj.sex&&!obj.mucus&&obj.bbt===null&&!obj.sym.length&&!obj.mood&&!obj.meds.length&&obj.follicle===null&&!obj.preg&&!obj.appt&&!obj.note;
+  const was=editing;close();
+  if(was&&was!==d){delete days[was];put(was,null)}
+  if(empty){if(days[d]){delete days[d];render();await put(d,null)}return}
+  const old=days[d];days[d]=obj;render();
+  if(await put(d,obj))toast(md(d)+' 기록을 저장했어요');else{if(old)days[d]=old;else delete days[d];render()}
+});
+$('saveMemo').addEventListener('click',()=>saveMeta({memo:$('memo').value},'메모를 저장했어요'));
+$('saveSet').addEventListener('click',()=>saveMeta({lhPos:+$('lhPos').value||8,luteal:Math.min(18,Math.max(9,+$('lut').value||14)),charName:$('cName').value.trim().slice(0,8)||'꼬물이'},'설정을 저장했어요'));
+$('medAdd').addEventListener('click',()=>{const v=$('medIn').value.trim();if(!v)return;if((meta.meds||[]).includes(v)){toast('이미 있는 항목이에요');return}$('medIn').value='';saveMeta({meds:(meta.meds||[]).concat(v)},v+' 추가했어요')});
+$('medIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('medAdd').click()}});
+$('medList').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const m=(meta.meds||[]).slice(),x=m.splice(+b.dataset.i,1)[0];saveMeta({meds:m},x+' 목록에서 뺐어요')});
+$('copyAll').addEventListener('click',async()=>{
+  const ks=Object.keys(days).sort();
+  const line=d=>{const e=days[d],p=[];if(e.bleed)p.push(BL[e.bleed]+(e.flow?'('+e.flow+')':''));for(const r of e.lh||[])p.push('배테기 '+r.v+(r.t?' ('+r.t+')':''));if(e.sex)p.push('관계'+(e.sexTime?' '+e.sexTime:''));if(e.mucus)p.push('점액 '+e.mucus);if(e.bbt)p.push('체온 '+e.bbt);if((e.sym||[]).length)p.push('증상 '+e.sym.join(','));if(e.mood)p.push('기분 '+e.mood);if((e.meds||[]).length)p.push('복용 '+e.meds.join(','));if(e.follicle)p.push('난포 '+e.follicle+'mm');if(e.preg)p.push('임테기 '+e.preg);if(e.appt)p.push('병원 '+e.appt);if(e.note)p.push(e.note);return d+' | '+p.join(' / ')};
+  const txt='임신 준비 기록 (내보낸 날: '+today+')\n\n[병원·약 메모]\n'+(meta.memo||'-')+'\n복용 목록: '+((meta.meds||[]).join(', ')||'-')+'\n\n[날짜별 기록]\n'+ks.map(line).join('\n');
+  const o=$('out');o.value=txt;o.hidden=false;
+  try{await navigator.clipboard.writeText(txt);toast('전체 기록을 복사했어요')}catch(e){o.select();toast('아래 내용을 길게 눌러 복사해 주세요')}
+});
+const ro=new ResizeObserver(()=>{if(!$('v-stats').hidden)renderStats(cycles())});ro.observe($('lhc'));
+
+$('cName').value=CN();
+show();
+function applyBackupData(raw){
+  const data = typeof raw === 'string' ? JSON.parse(raw) : raw;
+  if(!data || typeof data !== 'object') throw new Error('bad format');
+  const nextDays = {};
+  if(data.days && typeof data.days === 'object'){
+    for(const [k, v] of Object.entries(data.days)){
+      const d = (v && v.date) ? v.date : k;
+      if(/^\d{4}-\d{2}-\d{2}$/.test(d) && v && typeof v === 'object'){
+        const obj = {...BLANK, ...v, date: d};
+        nextDays[d] = obj;
+        localStorage.setItem('day:'+d, JSON.stringify(obj));
+      }
+    }
+  }
+  if(data.meta && typeof data.meta === 'object'){
+    meta = {...DEF, ...data.meta};
+    localStorage.setItem('meta:info', JSON.stringify(meta));
+    $('memo').value = meta.memo || '';
+    $('lhPos').value = meta.lhPos;
+    $('lut').value = meta.luteal || 14;
+    $('cName').value = CN();
+  }
+  days = {...days, ...nextDays};
+  render();
+  return Object.keys(nextDays).length;
+}
+$('exportJson').addEventListener('click', ()=>{
+  const payload = JSON.stringify({exportedAt: today, meta, days}, null, 2);
+  const blob = new Blob([payload], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'prep-log-backup-' + today + '.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1500);
+  toast('백업 파일을 저장했어요');
+});
+$('importBtn').addEventListener('click', ()=>{ $('importBox').hidden = !$('importBox').hidden; });
+$('importCancel').addEventListener('click', ()=>{ $('importBox').hidden = true; });
+$('importApply').addEventListener('click', ()=>{
+  const raw = $('importTxt').value.trim();
+  if(!raw){ $('importFile').click(); return; }
+  try{
+    const cnt = applyBackupData(raw);
+    $('importTxt').value = ''; $('importBox').hidden = true;
+    toast(cnt + '일치 기록을 불러왔어요');
+  }catch(e){ toast('JSON 형식을 확인해 주세요'); }
+});
+$('importFile').addEventListener('change', async (e)=>{
+  const f = e.target.files && e.target.files[0];
+  if(!f) return;
+  try{
+    const cnt = applyBackupData(await f.text());
+    $('importBox').hidden = true;
+    toast(cnt + '일치 기록을 불러왔어요');
+  }catch(err){ toast('백업 파일을 읽지 못했어요'); }
+  e.target.value = '';
+});
+(function loadLocal(){
+  const n = {};
+  try{
+    for(let i = 0; i < localStorage.length; i++){
+      const k = localStorage.key(i);
+      if(k && k.startsWith('day:')){
+        const v = JSON.parse(localStorage.getItem(k) || 'null');
+        if(v && v.date) n[v.date] = v;
+      }
+    }
+    const rawMeta = localStorage.getItem('meta:info');
+    if(rawMeta){
+      const m = JSON.parse(rawMeta);
+      if(m && typeof m === 'object') meta = {...DEF, ...m};
+    }
+  }catch(e){}
+  days = n;
+  loaded = true;
+  $('memo').value = meta.memo || '';
+  $('lhPos').value = meta.lhPos;
+  $('lut').value = meta.luteal || 14;
+  $('cName').value = CN();
+  render();
+})();
+}
+</script>
+</body></html>
